@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON BREAKER - Cyberpunk Brick Breaker</title>
+    <!-- Google Fonts: Orbitron & Rajdhani for Cyberpunk aesthetics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars-bg"></div>
+    <div class="scanlines"></div>
+
+    <div class="game-wrapper">
+        <header class="game-header">
+            <h1 class="game-title">NEON BREAKER</h1>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <span class="stat-label">SCORE</span>
+                    <span id="scoreVal" class="stat-value text-neon-blue">0000</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">HIGH SCORE</span>
+                    <span id="highScoreVal" class="stat-value text-neon-pink">0000</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">LIVES</span>
+                    <div id="livesContainer" class="lives-hearts">
+                        <span class="heart active">♥</span>
+                        <span class="heart active">♥</span>
+                        <span class="heart active">♥</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="canvas-container">
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+            <!-- Start Overlay -->
+            <div id="startOverlay" class="overlay">
+                <div class="overlay-content">
+                    <h2 class="overlay-title text-glow-blue">NEON BREAKER</h2>
+                    <p class="overlay-subtitle">BREAK THE NEON GRID</p>
+                    <div class="controls-guide">
+                        <div class="key-info desktop-controls">
+                            <span class="key">◀</span>
+                            <span class="key">▶</span>
+                            <span class="key-desc">MOVE PADDLE</span>
+                        </div>
+                        <div class="key-info mobile-controls">
+                            <span class="key-desc">DRAG ON SCREEN TO MOVE</span>
+                        </div>
+                    </div>
+                    <button id="startBtn" class="btn btn-blue">START MISSION</button>
+                </div>
+            </div>
+
+            <!-- Game Over Overlay -->
+            <div id="gameOverOverlay" class="overlay hidden">
+                <div class="overlay-content">
+                    <h2 class="overlay-title text-glow-red">MISSION FAILED</h2>
+                    <p class="overlay-subtitle">THE NEON GRID SURVIVED</p>
+                    <div class="final-score-box">
+                        <p>FINAL SCORE: <span id="finalScoreLoss" class="text-neon-blue">0</span></p>
+                    </div>
+                    <button id="restartLossBtn" class="btn btn-red">RETRY</button>
+                </div>
+            </div>
+
+            <!-- Victory Overlay -->
+            <div id="victoryOverlay" class="overlay hidden">
+                <div class="overlay-content">
+                    <h2 class="overlay-title text-glow-green">MISSION CLEARED</h2>
+                    <p class="overlay-subtitle">GRID DEFENSE NEUTRALIZED</p>
+                    <div class="final-score-box">
+                        <p>FINAL SCORE: <span id="finalScoreWin" class="text-neon-blue">0</span></p>
+                    </div>
+                    <button id="restartWinBtn" class="btn btn-green">PLAY AGAIN</button>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="game-footer">
+            <p class="footer-desktop">USE ◀ ▶ KEYS TO MOVE THE PADDLE</p>
+            <p class="footer-mobile">DRAG ON SCREEN TO MOVE THE PADDLE</p>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
